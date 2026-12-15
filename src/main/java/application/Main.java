@@ -16,7 +16,7 @@ public class Main extends Application {
         stage.setTitle("Login Page");
         stage.setX(10);
         stage.setY(10);
-        stage.setResizable(false);
+        stage.setResizable(true);
         stage.show();
     }
 

@@ -5,7 +5,10 @@ import javafx.event.ActionEvent;
 import javafx.fxml.FXML;
 import javafx.fxml.FXMLLoader;
 import javafx.scene.Scene;
-import javafx.scene.control.*;
+import javafx.scene.control.Button;
+import javafx.scene.control.Label;
+import javafx.scene.control.PasswordField;
+import javafx.scene.control.TextField;
 import javafx.stage.Stage;
 
 public class LoginController {
@@ -26,10 +29,10 @@ public class LoginController {
     private void SwitchToHome(ActionEvent action) throws IOException {
         String username = Username.getText();
         String password = Password.getText();
-        if(username.equals("jawad") && password.equals("jawad123")
-        		// ||username.equals("user2") && password.equals("pass2")  user2 change user and pass to your favor
-        		// ||username.equals("user3") && password.equals("pass2")  user3 change user and pass to your favor
-        		// ||username.equals("user4") && password.equals("pass2")  user4 change user and pass to your favor
+        if(username.equals("Maria") && password.equals("Maria123")
+        || username.equals("Christa") && password.equals("Christa345")
+         || username.equals("Elie" ) && password.equals("Elie567") 
+         || username.equals("Jason") && password.equals("Jason899")
         		) {
         	FXMLLoader fxmlLoader = new FXMLLoader(getClass().getResource("/resources/Home.fxml"));
             Scene scene = new Scene(fxmlLoader.load());
