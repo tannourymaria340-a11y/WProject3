@@ -1,0 +1,57 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.geometry.Insets?>
+<?import javafx.scene.control.Button?>
+<?import javafx.scene.control.Label?>
+<?import javafx.scene.image.Image?>
+<?import javafx.scene.image.ImageView?>
+<?import javafx.scene.layout.AnchorPane?>
+<?import javafx.scene.layout.VBox?>
+<?import javafx.scene.text.Font?>
+
+<AnchorPane maxHeight="-Infinity" maxWidth="-Infinity" minHeight="-Infinity" minWidth="-Infinity" prefHeight="400.0" prefWidth="600.0" xmlns="http://javafx.com/javafx/26" xmlns:fx="http://javafx.com/fxml/1" fx:controller="application.controller.HomeController">
+   <children>
+      <ImageView fitHeight="400.0" fitWidth="304.0" pickOnBounds="true">
+         <image>
+            <Image url="@images/1.jpg" />
+         </image>
+      </ImageView>
+      <VBox alignment="CENTER" layoutX="306.0" prefHeight="400.0" prefWidth="294.0" spacing="16.0">
+         <padding>
+            <Insets bottom="15.0" left="10.0" right="10.0" top="15.0" />
+         </padding>
+         <children>
+            <Label text="Home">
+               <font>
+                  <Font name="System Bold" size="26.0" />
+               </font>
+            </Label>
+            <Button fx:id="EmployeeButton" minHeight="-Infinity" minWidth="-Infinity" mnemonicParsing="false" onAction="#openEmployee" prefHeight="43.0" prefWidth="250.0" text="Employee Management">
+               <font>
+                  <Font name="System Bold" size="20.0" />
+               </font>
+            </Button>
+            <Button fx:id="ProductsButton" minHeight="-Infinity" minWidth="-Infinity" mnemonicParsing="false" onAction="#openProducts" prefHeight="43.0" prefWidth="250.0" text="Products Management">
+               <font>
+                  <Font name="System Bold" size="20.0" />
+               </font>
+            </Button>
+            <Button fx:id="ClientsButton" minHeight="-Infinity" minWidth="-Infinity" mnemonicParsing="false" onAction="#openClients" prefHeight="43.0" prefWidth="250.0" text="Clients Management">
+               <font>
+                  <Font name="System Bold" size="20.0" />
+               </font>
+            </Button>
+            <Button fx:id="OrdersButton" minHeight="-Infinity" minWidth="-Infinity" mnemonicParsing="false" onAction="#openOrders" prefHeight="43.0" prefWidth="250.0" text="Orders Management">
+               <font>
+                  <Font name="System Bold" size="20.0" />
+               </font>
+            </Button>
+            <Button fx:id="LogoutButton" minHeight="-Infinity" minWidth="-Infinity" mnemonicParsing="false" onAction="#logout" prefHeight="33.0" prefWidth="120.0" text="Log Out">
+               <font>
+                  <Font name="System Bold" size="14.0" />
+               </font>
+            </Button>
+         </children>
+      </VBox>
+   </children>
+</AnchorPane>

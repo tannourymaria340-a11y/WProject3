@@ -1,0 +1,274 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.collections.FXCollections?>
+<?import javafx.geometry.Insets?>
+<?import javafx.scene.control.Button?>
+<?import javafx.scene.control.CheckBox?>
+<?import javafx.scene.control.ComboBox?>
+<?import javafx.scene.control.DatePicker?>
+<?import javafx.scene.control.Label?>
+<?import javafx.scene.control.RadioButton?>
+<?import javafx.scene.control.ScrollPane?>
+<?import javafx.scene.control.Slider?>
+<?import javafx.scene.control.TableColumn?>
+<?import javafx.scene.control.TableView?>
+<?import javafx.scene.control.TextArea?>
+<?import javafx.scene.control.TextField?>
+<?import javafx.scene.control.ToggleGroup?>
+<?import javafx.scene.layout.BorderPane?>
+<?import javafx.scene.layout.ColumnConstraints?>
+<?import javafx.scene.layout.GridPane?>
+<?import javafx.scene.layout.HBox?>
+<?import javafx.scene.layout.Region?>
+<?import javafx.scene.layout.VBox?>
+<?import javafx.scene.paint.Color?>
+<?import javafx.scene.text.Font?>
+<?import javafx.scene.text.Text?>
+
+<BorderPane prefHeight="672.0" prefWidth="920.0" xmlns="http://javafx.com/javafx/26" xmlns:fx="http://javafx.com/fxml/1" fx:controller="application.controller.ClientsController">
+   <fx:define>
+      <ToggleGroup fx:id="genderGroup" />
+   </fx:define>
+   <top>
+      <VBox spacing="8.0" BorderPane.alignment="CENTER">
+         <children>
+            <HBox alignment="CENTER_LEFT" spacing="10.0">
+               <children>
+                  <Label text="Clients Management">
+                     <font>
+                        <Font name="System Bold" size="22.0" />
+                     </font>
+                  </Label>
+                  <Region HBox.hgrow="ALWAYS" />
+                  <Button fx:id="backBtn" mnemonicParsing="false" onAction="#backToHome" text="Back to Home" />
+               </children>
+            </HBox>
+            <HBox alignment="CENTER_LEFT" spacing="8.0">
+               <children>
+                  <Label text="Search:" />
+                  <TextField fx:id="searchFld" prefWidth="220.0" promptText="Name, email, phone, company, city..." />
+                  <Label text="Status:" />
+                  <ComboBox fx:id="statusFilterBox" prefWidth="100.0">
+                     <items>
+                        <FXCollections fx:factory="observableArrayList">
+                           <String fx:value="All" />
+                           <String fx:value="Active" />
+                           <String fx:value="Inactive" />
+                           <String fx:value="Pending" />
+                        </FXCollections>
+                     </items>
+                  </ComboBox>
+                  <Button fx:id="resetFiltersBtn" mnemonicParsing="false" onAction="#resetFilters" text="Reset Filters" />
+               </children>
+            </HBox>
+         </children>
+         <padding>
+            <Insets bottom="8.0" left="12.0" right="12.0" top="12.0" />
+         </padding>
+      </VBox>
+   </top>
+   <left>
+      <ScrollPane fitToWidth="true" hbarPolicy="NEVER" prefWidth="335.0" BorderPane.alignment="CENTER">
+         <content>
+            <VBox spacing="8.0">
+               <children>
+                  <Label text="Client Details">
+                     <font>
+                        <Font name="System Bold" size="15.0" />
+                     </font>
+                  </Label>
+                  <GridPane hgap="8.0" vgap="7.0">
+                     <columnConstraints>
+                        <ColumnConstraints hgrow="NEVER" minWidth="78.0" prefWidth="78.0" />
+                        <ColumnConstraints hgrow="ALWAYS" minWidth="150.0" prefWidth="200.0" />
+                     </columnConstraints>
+                     <children>
+                        <Label text="ID" GridPane.columnIndex="0" GridPane.rowIndex="0" />
+                        <TextField fx:id="idFld" editable="false" promptText="Auto-generated" GridPane.columnIndex="1" GridPane.rowIndex="0" />
+                        <Label text="Name *" GridPane.columnIndex="0" GridPane.rowIndex="1" />
+                        <TextField fx:id="nameFld" promptText="Full name" GridPane.columnIndex="1" GridPane.rowIndex="1" />
+                        <Label text="Email *" GridPane.columnIndex="0" GridPane.rowIndex="2" />
+                        <TextField fx:id="emailFld" promptText="name@example.com" GridPane.columnIndex="1" GridPane.rowIndex="2" />
+                        <Label text="Phone" GridPane.columnIndex="0" GridPane.rowIndex="3" />
+                        <TextField fx:id="phoneFld" promptText="+961 3 123456" GridPane.columnIndex="1" GridPane.rowIndex="3" />
+                        <Label text="Company" GridPane.columnIndex="0" GridPane.rowIndex="4" />
+                        <TextField fx:id="companyFld" promptText="Company name" GridPane.columnIndex="1" GridPane.rowIndex="4" />
+                        <Label text="Job Title" GridPane.columnIndex="0" GridPane.rowIndex="5" />
+                        <TextField fx:id="jobTitleFld" promptText="Job title" GridPane.columnIndex="1" GridPane.rowIndex="5" />
+                        <Label text="Address" GridPane.columnIndex="0" GridPane.rowIndex="6" />
+                        <TextField fx:id="addressFld" promptText="Street address" GridPane.columnIndex="1" GridPane.rowIndex="6" />
+                        <Label text="City" GridPane.columnIndex="0" GridPane.rowIndex="7" />
+                        <TextField fx:id="cityFld" promptText="City" GridPane.columnIndex="1" GridPane.rowIndex="7" />
+                        <Label text="Country *" GridPane.columnIndex="0" GridPane.rowIndex="8" />
+                        <ComboBox fx:id="countryBox" maxWidth="Infinity" promptText="Select country" GridPane.columnIndex="1" GridPane.rowIndex="8">
+                           <items>
+                              <FXCollections fx:factory="observableArrayList">
+                                 <String fx:value="Afghanistan" />
+                                 <String fx:value="Albania" />
+                                 <String fx:value="Algeria" />
+                                 <String fx:value="Argentina" />
+                                 <String fx:value="Australia" />
+                                 <String fx:value="Austria" />
+                                 <String fx:value="Bahrain" />
+                                 <String fx:value="Belgium" />
+                                 <String fx:value="Brazil" />
+                                 <String fx:value="Canada" />
+                                 <String fx:value="Chile" />
+                                 <String fx:value="China" />
+                                 <String fx:value="Colombia" />
+                                 <String fx:value="Cyprus" />
+                                 <String fx:value="Czechia" />
+                                 <String fx:value="Denmark" />
+                                 <String fx:value="Egypt" />
+                                 <String fx:value="Finland" />
+                                 <String fx:value="France" />
+                                 <String fx:value="Germany" />
+                                 <String fx:value="Greece" />
+                                 <String fx:value="Hungary" />
+                                 <String fx:value="India" />
+                                 <String fx:value="Indonesia" />
+                                 <String fx:value="Iraq" />
+                                 <String fx:value="Ireland" />
+                                 <String fx:value="Italy" />
+                                 <String fx:value="Japan" />
+                                 <String fx:value="Jordan" />
+                                 <String fx:value="Kuwait" />
+                                 <String fx:value="Lebanon" />
+                                 <String fx:value="Libya" />
+                                 <String fx:value="Malaysia" />
+                                 <String fx:value="Mexico" />
+                                 <String fx:value="Morocco" />
+                                 <String fx:value="Netherlands" />
+                                 <String fx:value="New Zealand" />
+                                 <String fx:value="Nigeria" />
+                                 <String fx:value="Norway" />
+                                 <String fx:value="Oman" />
+                                 <String fx:value="Pakistan" />
+                                 <String fx:value="Palestine" />
+                                 <String fx:value="Poland" />
+                                 <String fx:value="Portugal" />
+                                 <String fx:value="Qatar" />
+                                 <String fx:value="Romania" />
+                                 <String fx:value="Russia" />
+                                 <String fx:value="Saudi Arabia" />
+                                 <String fx:value="Singapore" />
+                                 <String fx:value="South Africa" />
+                                 <String fx:value="South Korea" />
+                                 <String fx:value="Spain" />
+                                 <String fx:value="Sweden" />
+                                 <String fx:value="Switzerland" />
+                                 <String fx:value="Syria" />
+                                 <String fx:value="Tunisia" />
+                                 <String fx:value="Turkey" />
+                                 <String fx:value="Ukraine" />
+                                 <String fx:value="United Arab Emirates" />
+                                 <String fx:value="United Kingdom" />
+                                 <String fx:value="United States" />
+                                 <String fx:value="Other" />
+                              </FXCollections>
+                           </items>
+                        </ComboBox>
+                        <Label text="Postal Code" GridPane.columnIndex="0" GridPane.rowIndex="9" />
+                        <TextField fx:id="postalCodeFld" promptText="Postal code" GridPane.columnIndex="1" GridPane.rowIndex="9" />
+                        <Label text="Birth Date" GridPane.columnIndex="0" GridPane.rowIndex="10" />
+                        <DatePicker fx:id="birthDatePicker" promptText="yyyy-mm-dd" maxWidth="Infinity" GridPane.columnIndex="1" GridPane.rowIndex="10" />
+                        <Label text="Gender *" GridPane.columnIndex="0" GridPane.rowIndex="11" />
+                        <HBox spacing="12.0" GridPane.columnIndex="1" GridPane.rowIndex="11">
+                           <children>
+                              <RadioButton fx:id="maleRadio" mnemonicParsing="false" text="Male" toggleGroup="$genderGroup" userData="Male" />
+                              <RadioButton fx:id="femaleRadio" mnemonicParsing="false" text="Female" toggleGroup="$genderGroup" userData="Female" />
+                              <RadioButton fx:id="otherRadio" mnemonicParsing="false" text="Other" toggleGroup="$genderGroup" userData="Other" />
+                           </children>
+                        </HBox>
+                        <Label text="Client Type" GridPane.columnIndex="0" GridPane.rowIndex="12" />
+                        <ComboBox fx:id="typeBox" maxWidth="Infinity" promptText="Select" GridPane.columnIndex="1" GridPane.rowIndex="12">
+                           <items>
+                              <FXCollections fx:factory="observableArrayList">
+                                 <String fx:value="Individual" />
+                                 <String fx:value="Company" />
+                              </FXCollections>
+                           </items>
+                        </ComboBox>
+                        <Label text="Status" GridPane.columnIndex="0" GridPane.rowIndex="13" />
+                        <ComboBox fx:id="statusBox" maxWidth="Infinity" promptText="Select" GridPane.columnIndex="1" GridPane.rowIndex="13">
+                           <items>
+                              <FXCollections fx:factory="observableArrayList">
+                                 <String fx:value="Active" />
+                                 <String fx:value="Inactive" />
+                                 <String fx:value="Pending" />
+                              </FXCollections>
+                           </items>
+                        </ComboBox>
+                        <Label text="Website" GridPane.columnIndex="0" GridPane.rowIndex="14" />
+                        <TextField fx:id="websiteFld" promptText="https://..." GridPane.columnIndex="1" GridPane.rowIndex="14" />
+                        <Label text="VIP" GridPane.columnIndex="0" GridPane.rowIndex="15" />
+                        <CheckBox fx:id="vipCheck" text="Very important client" GridPane.columnIndex="1" GridPane.rowIndex="15" />
+                        <Label text="Rating" GridPane.columnIndex="0" GridPane.rowIndex="16" />
+                        <HBox alignment="CENTER_LEFT" spacing="8.0" GridPane.columnIndex="1" GridPane.rowIndex="16">
+                           <children>
+                              <Slider fx:id="ratingSlider" blockIncrement="1.0" majorTickUnit="1.0" max="5.0" minorTickCount="0" showTickLabels="true" showTickMarks="true" snapToTicks="true" value="3.0" HBox.hgrow="ALWAYS" />
+                              <Label fx:id="ratingLbl" minWidth="34.0" text="3 / 5" />
+                           </children>
+                        </HBox>
+                        <Label text="Notes" GridPane.columnIndex="0" GridPane.rowIndex="17" />
+                        <TextArea fx:id="notesArea" prefRowCount="4" promptText="Notes" wrapText="true" GridPane.columnIndex="1" GridPane.rowIndex="17" />
+                     </children>
+                  </GridPane>
+               </children>
+               <padding>
+                  <Insets bottom="12.0" left="12.0" right="12.0" top="8.0" />
+               </padding>
+            </VBox>
+         </content>
+      </ScrollPane>
+   </left>
+   <center>
+      <TableView fx:id="clientsTable" BorderPane.alignment="CENTER">
+         <columns>
+            <TableColumn fx:id="idCol" prefWidth="40.0" text="ID" />
+            <TableColumn fx:id="nameCol" prefWidth="110.0" text="Name" />
+            <TableColumn fx:id="emailCol" prefWidth="140.0" text="Email" />
+            <TableColumn fx:id="phoneCol" prefWidth="95.0" text="Phone" />
+            <TableColumn fx:id="countryCol" prefWidth="85.0" text="Country" />
+            <TableColumn fx:id="statusCol" prefWidth="65.0" text="Status" />
+            <TableColumn fx:id="vipCol" prefWidth="40.0" text="VIP" />
+            <TableColumn fx:id="ratingCol" prefWidth="50.0" text="Rating" />
+         </columns>
+         <columnResizePolicy>
+            <TableView fx:constant="CONSTRAINED_RESIZE_POLICY" />
+         </columnResizePolicy>
+         <BorderPane.margin>
+            <Insets bottom="4.0" left="4.0" right="12.0" top="4.0" />
+         </BorderPane.margin>
+      </TableView>
+   </center>
+   <bottom>
+      <VBox spacing="6.0" BorderPane.alignment="CENTER">
+         <children>
+            <HBox alignment="CENTER_LEFT" spacing="10.0">
+               <children>
+                  <Button fx:id="addBtn" mnemonicParsing="false" onAction="#addClient" prefWidth="90.0" text="Add" />
+                  <Button fx:id="editBtn" mnemonicParsing="false" onAction="#editClient" prefWidth="90.0" text="Edit" />
+                  <Button fx:id="deleteBtn" mnemonicParsing="false" onAction="#deleteClient" prefWidth="90.0" text="Delete" />
+                  <Button fx:id="clearBtn" mnemonicParsing="false" onAction="#clearForm" prefWidth="90.0" text="Clear Form" />
+                  <Region HBox.hgrow="ALWAYS" />
+                  <Label fx:id="countLbl" text="Showing 0 of 0" />
+               </children>
+            </HBox>
+            <Text fx:id="errorMsg" strokeType="OUTSIDE" strokeWidth="0.0" wrappingWidth="890.0">
+               <fill>
+                  <Color red="0.8" green="0.0" blue="0.0" />
+               </fill>
+            </Text>
+            <Text fx:id="statusMsg" strokeType="OUTSIDE" strokeWidth="0.0" wrappingWidth="890.0">
+               <fill>
+                  <Color red="0.0" green="0.5" blue="0.0" />
+               </fill>
+            </Text>
+         </children>
+         <padding>
+            <Insets bottom="10.0" left="12.0" right="12.0" top="6.0" />
+         </padding>
+      </VBox>
+   </bottom>
+</BorderPane>
