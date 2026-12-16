@@ -1,11 +1,19 @@
-
 package application.controller;
+
+import java.sql.SQLException;
 
 import application.models.Employee;
 import application.models.EmployeeStore;
-
 import javafx.fxml.FXML;
-import javafx.scene.control.*;
+import javafx.scene.control.Alert;
+import javafx.scene.control.ChoiceBox;
+import javafx.scene.control.RadioButton;
+import javafx.scene.control.Spinner;
+import javafx.scene.control.SpinnerValueFactory;
+import javafx.scene.control.TableColumn;
+import javafx.scene.control.TableView;
+import javafx.scene.control.TextField;
+import javafx.scene.control.ToggleGroup;
 import javafx.scene.control.cell.PropertyValueFactory;
 
 public class EmployeeController {
@@ -37,15 +45,20 @@ public class EmployeeController {
     @FXML
     public void initialize() {
 
-    	idColumn.setCellValueFactory(new PropertyValueFactory<>("id"));
-    	nameColumn.setCellValueFactory(new PropertyValueFactory<>("name"));
-    	phoneColumn.setCellValueFactory(new PropertyValueFactory<>("phone"));
-    	emailColumn.setCellValueFactory(new PropertyValueFactory<>("email"));
-    	positionColumn.setCellValueFactory(new PropertyValueFactory<>("position"));
-    	salaryColumn.setCellValueFactory(new PropertyValueFactory<>("salary"));
-    	shiftColumn.setCellValueFactory(new PropertyValueFactory<>("shift"));
-        // Display the employees stored in EmployeeStore
-        employeeTable.setItems(EmployeeStore.getEmployees());
+        idColumn.setCellValueFactory(new PropertyValueFactory<>("id"));
+        nameColumn.setCellValueFactory(new PropertyValueFactory<>("name"));
+        phoneColumn.setCellValueFactory(new PropertyValueFactory<>("phone"));
+        emailColumn.setCellValueFactory(new PropertyValueFactory<>("email"));
+        positionColumn.setCellValueFactory(new PropertyValueFactory<>("position"));
+        salaryColumn.setCellValueFactory(new PropertyValueFactory<>("salary"));
+        shiftColumn.setCellValueFactory(new PropertyValueFactory<>("shift"));
+
+        // Display the employees loaded from MySQL by EmployeeStore
+        try {
+            employeeTable.setItems(EmployeeStore.getEmployees());
+        } catch (SQLException e) {
+            showMessage("Database Error", "Could not load employees: " + e.getMessage());
+        }
 
         // Available employee positions
         positionChoice.getItems().addAll(
@@ -82,16 +95,19 @@ public class EmployeeController {
     @FXML
     public void addEmployee() {
 
-        System.out.println("Add button clicked!");
-
         if (!validateFields()) {
             return;
         }
 
         int id = Integer.parseInt(idField.getText().trim());
 
-        if (EmployeeStore.findEmployeeById(id) != null) {
-            showMessage("Error", "This ID already exists.");
+        try {
+            if (EmployeeStore.findEmployeeById(id) != null) {
+                showMessage("Error", "This ID already exists.");
+                return;
+            }
+        } catch (SQLException e) {
+            showMessage("Database Error", e.getMessage());
             return;
         }
 
@@ -105,9 +121,12 @@ public class EmployeeController {
             getSelectedShift()
         );
 
-        EmployeeStore.addEmployee(employee);
-
-        System.out.println("Employee added: " + employee.getName());
+        try {
+            EmployeeStore.addEmployee(employee);
+        } catch (SQLException e) {
+            showMessage("Database Error", "Could not add employee: " + e.getMessage());
+            return;
+        }
 
         clearFields();
     }
@@ -126,11 +145,16 @@ public class EmployeeController {
         }
 
         int newId = Integer.parseInt(idField.getText().trim());
+        int oldId = selectedEmployee.getId();
 
-        Employee existing = EmployeeStore.findEmployeeById(newId);
-
-        if (existing != null && existing != selectedEmployee) {
-            showMessage("Error", "This employee ID already exists.");
+        try {
+            // the id was changed to one that another employee already uses
+            if (newId != oldId && EmployeeStore.findEmployeeById(newId) != null) {
+                showMessage("Error", "This employee ID already exists.");
+                return;
+            }
+        } catch (SQLException e) {
+            showMessage("Database Error", e.getMessage());
             return;
         }
 
@@ -141,6 +165,13 @@ public class EmployeeController {
         selectedEmployee.setPosition(positionChoice.getValue());
         selectedEmployee.setSalary(salarySpinner.getValue());
         selectedEmployee.setShift(getSelectedShift());
+
+        try {
+            EmployeeStore.updateEmployee(oldId, selectedEmployee);
+        } catch (SQLException e) {
+            showMessage("Database Error", "Could not update employee: " + e.getMessage());
+            return;
+        }
 
         employeeTable.refresh();
 
@@ -156,7 +187,12 @@ public class EmployeeController {
             return;
         }
 
-        EmployeeStore.deleteEmployee(selectedEmployee);
+        try {
+            EmployeeStore.deleteEmployee(selectedEmployee);
+        } catch (SQLException e) {
+            showMessage("Database Error", "Could not delete employee: " + e.getMessage());
+            return;
+        }
 
         clearFields();
     }
@@ -226,20 +262,21 @@ public class EmployeeController {
             showMessage("Error", "Please fill in all fields.");
             return false;
         }
-        
-     // Name cannot contain numbers
+
+        // Name cannot contain numbers
         if (nameField.getText().matches(".*\\d.*")) {
             showMessage("Invalid Name", "Name cannot contain numbers.");
             return false;
         }
+
         if (!emailField.getText().matches("^[A-Za-z0-9+_.-]+@[A-Za-z0-9.-]+\\.[A-Za-z]{2,}$")) {
             showMessage("Invalid Email", "Please enter a valid email address.");
             return false;
         }
 
-        // Phone number must contain at least 8 digits
+        // Phone number must contain exactly 8 digits
         if (!phoneField.getText().matches("\\d{8}")) {
-            showMessage("Invalid Phone", "Phone number must contain at least 8 digits.");
+            showMessage("Invalid Phone", "Phone number must contain exactly 8 digits.");
             return false;
         }
 

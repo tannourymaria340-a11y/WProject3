@@ -21,3 +21,5 @@ Thumbs.db
 .classpath
 .project
 .settings/
+# Local database settings (each member has their own)
+db.properties

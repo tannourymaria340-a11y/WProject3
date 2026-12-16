@@ -9,17 +9,10 @@ import javafx.fxml.FXMLLoader;
 import javafx.scene.Scene;
 import javafx.scene.control.Alert;
 import javafx.scene.control.Button;
+import javafx.scene.image.ImageView;
+import javafx.scene.layout.HBox;
 import javafx.stage.Stage;
 
-/**
- * Controller of Home.fxml.
- *
- * Each management button opens its page in ONE shared "management" window:
- *  - nothing open  -> a new window is created
- *  - already open  -> the scene of that same window is replaced
- * The Home window always stays open behind it, so a page's "Back to Home"
- * button only needs to close its own window.
- */
 public class HomeController {
 
     @FXML private Button EmployeeButton;
@@ -27,19 +20,36 @@ public class HomeController {
     @FXML private Button ClientsButton;
     @FXML private Button OrdersButton;
     @FXML private Button LogoutButton;
+    @FXML private HBox root;
+    @FXML private ImageView homeImage;
 
     private Stage managementStage;
+
+    /** Makes the Home window resizable and the picture follow the window size. */
+    @FXML
+    private void initialize() {
+        homeImage.fitWidthProperty().bind(root.widthProperty().multiply(0.5));
+        homeImage.fitHeightProperty().bind(root.heightProperty());
+        root.sceneProperty().addListener((o, oldScene, scene) -> {
+            if (scene != null) {
+                scene.windowProperty().addListener((o2, oldWin, win) -> {
+                    if (win instanceof Stage) ((Stage) win).setResizable(true);
+                });
+            }
+        });
+    }
 
     private static final double PAGE_WIDTH  = 920;
     private static final double PAGE_HEIGHT = 672;
     private static final double PAGE_X = 600;
     private static final double PAGE_Y = 10;
 
-    // ------------------------------------------------------------------ pages
+    // pages
 
     @FXML
     private void openEmployee(ActionEvent event) throws IOException {
-        openManagementPage("/resources/Employee.fxml", "Employee Page");
+        
+        openManagementPage("/resources/Login.fxml", "Employee Login", false);
     }
 
     @FXML
@@ -59,22 +69,21 @@ public class HomeController {
 
     // ----------------------------------------------------------------- logout
 
-    /** Closes any open management window and returns to the Login page. */
+    /** Closes the open management window (logs out of it) and stays on Home. */
     @FXML
-    private void logout(ActionEvent event) throws IOException {
+    private void logout(ActionEvent event) {
         if (managementStage != null && managementStage.isShowing()) {
             managementStage.close();
         }
-        FXMLLoader loader = new FXMLLoader(getClass().getResource("/resources/Login.fxml"));
-        Scene scene = new Scene(loader.load());
-        Stage stage = (Stage) LogoutButton.getScene().getWindow();
-        stage.setScene(scene);
-        stage.setTitle("Login Page");
     }
 
     // ---------------------------------------------------------------- helpers
 
     private void openManagementPage(String fxmlPath, String title) throws IOException {
+        openManagementPage(fxmlPath, title, true);
+    }
+
+    private void openManagementPage(String fxmlPath, String title, boolean fixedSize) throws IOException {
         URL location = getClass().getResource(fxmlPath);
 
         // Page not built yet (for example Products or Orders): tell the user instead of crashing
@@ -88,12 +97,15 @@ public class HomeController {
         }
 
         FXMLLoader loader = new FXMLLoader(location);
-        Scene scene = new Scene(loader.load(), PAGE_WIDTH, PAGE_HEIGHT);
+        Scene scene = fixedSize
+                ? new Scene(loader.load(), PAGE_WIDTH, PAGE_HEIGHT)
+                : new Scene(loader.load());   // the login page keeps its own size
 
         if (managementStage != null && managementStage.isShowing()) {
             // A page is already open: switch the scene, no new stage
             managementStage.setScene(scene);
             managementStage.setTitle(title);
+            managementStage.sizeToScene();
             managementStage.toFront();
         } else {
             // Nothing is open: create the stage once
