@@ -10,13 +10,7 @@ import application.db.DatabaseConnection;
 import javafx.collections.FXCollections;
 import javafx.collections.ObservableList;
 
-/**
- * All employee data access (JDBC / SQL) lives in this class only.
- * The controller never touches the database directly.
- *
- * The ObservableList is a copy of the table kept in memory so the TableView
- * updates by itself. Every change is first written to MySQL, then to the list.
- */
+
 public class EmployeeStore {
 
     private static final ObservableList<Employee> employees =

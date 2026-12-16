@@ -1,25 +1,2 @@
-# Compiled output
-bin/
-out/
-target/
-*.class
-
-# Eclipse files
-.classpath
-.project
-.settings/
-.metadata/
-
-# OS files
-.DS_Store
-Thumbs.db
-
-# IDE files
-.idea/
-*.iml
-.vscode/
-.classpath
-.project
-.settings/
-# Local database settings (each member has their own)
-db.properties
+//username:maria
+//pass:maria123
