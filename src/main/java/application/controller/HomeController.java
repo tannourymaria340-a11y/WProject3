@@ -11,15 +11,14 @@ import javafx.scene.control.Alert;
 import javafx.scene.control.Button;
 import javafx.stage.Stage;
 
-
 public class HomeController {
 
     @FXML private Button EmployeeButton;
     @FXML private Button ProductsButton;
     @FXML private Button ClientsButton;
     @FXML private Button OrdersButton;
-    @FXML private Button LogoutButton;
 
+    // The second window that shows the pages (login, employee, ...)
     private Stage managementStage;
 
     private static final double PAGE_WIDTH  = 920;
@@ -31,28 +30,31 @@ public class HomeController {
 
     @FXML
     private void openEmployee(ActionEvent event) throws IOException {
-        openManagementPage("/resources/Employee.fxml", "Employee Page");
+        // Employee Management needs a login first.
+        // The login page opens, and after a correct login it shows the Employee page.
+        openManagementPage("/resources/Login.fxml", "Employee Login", false);
     }
 
     @FXML
     private void openProducts(ActionEvent event) throws IOException {
-        openManagementPage("/resources/Products.fxml", "Products Page");
+        openManagementPage("/resources/Products.fxml", "Products Page", true);
     }
 
     @FXML
     private void openClients(ActionEvent event) throws IOException {
-        openManagementPage("/resources/Clients.fxml", "Clients Page");
+        openManagementPage("/resources/Clients.fxml", "Clients Page", true);
     }
 
     @FXML
     private void openOrders(ActionEvent event) throws IOException {
-        openManagementPage("/resources/Orders.fxml", "Orders Page");
+        openManagementPage("/resources/Orders.fxml", "Orders Page", true);
     }
-
 
     // ---------------------------------------------------------------- helpers
 
-    private void openManagementPage(String fxmlPath, String title) throws IOException {
+    // fixedSize = true  -> the page is shown at 920 x 672
+    // fixedSize = false -> the page keeps its own size (used for the small login page)
+    private void openManagementPage(String fxmlPath, String title, boolean fixedSize) throws IOException {
         URL location = getClass().getResource(fxmlPath);
 
         // Page not built yet (for example Products or Orders): tell the user instead of crashing
@@ -66,15 +68,18 @@ public class HomeController {
         }
 
         FXMLLoader loader = new FXMLLoader(location);
-        Scene scene = new Scene(loader.load(), PAGE_WIDTH, PAGE_HEIGHT);
+        Scene scene = fixedSize
+                ? new Scene(loader.load(), PAGE_WIDTH, PAGE_HEIGHT)
+                : new Scene(loader.load());
 
         if (managementStage != null && managementStage.isShowing()) {
-            // A page is already open: switch the scene, no new stage
+            // A page is already open: switch its content, no new window
             managementStage.setScene(scene);
             managementStage.setTitle(title);
+            managementStage.sizeToScene();
             managementStage.toFront();
         } else {
-            // Nothing is open: create the stage once
+            // Nothing is open: create the window once
             managementStage = new Stage();
             managementStage.setScene(scene);
             managementStage.setTitle(title);

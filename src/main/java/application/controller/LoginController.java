@@ -1,4 +1,5 @@
 package application.controller;
+
 import java.io.IOException;
 import java.sql.SQLException;
 
@@ -22,11 +23,10 @@ public class LoginController {
 
     @FXML
     private Button LogButton;
-    
+
     @FXML
     private Label errorMsg;
-    
-    
+
     @FXML
     private void SwitchToHome(ActionEvent action) throws IOException {
         String username = Username.getText().trim();
@@ -48,11 +48,13 @@ public class LoginController {
         }
 
         if (valid) {
-            FXMLLoader fxmlLoader = new FXMLLoader(getClass().getResource("/resources/Home.fxml"));
-            Scene scene = new Scene(fxmlLoader.load());
+            // Correct login: show the Employee page in this same window
+            FXMLLoader fxmlLoader = new FXMLLoader(getClass().getResource("/resources/Employee.fxml"));
+            Scene scene = new Scene(fxmlLoader.load(), 920, 672);
             Stage stage = (Stage) LogButton.getScene().getWindow();
             stage.setScene(scene);
-            stage.setTitle("Home Page");
+            stage.setTitle("Employee Page");
+            stage.sizeToScene();
         } else {
             errorMsg.setText("Incorrect username and/or password");
         }
