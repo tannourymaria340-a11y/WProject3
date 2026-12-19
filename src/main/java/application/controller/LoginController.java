@@ -46,14 +46,13 @@ public class LoginController {
             e.printStackTrace();
             return;
         }
-
         if (valid) {
-            // Correct login: show the Employee page in this same window
-            FXMLLoader fxmlLoader = new FXMLLoader(getClass().getResource("/resources/Employee.fxml"));
-            Scene scene = new Scene(fxmlLoader.load(), 920, 672);
+            // show the Home page in this same window
+            FXMLLoader fxmlLoader = new FXMLLoader(getClass().getResource("/resources/Home.fxml"));
+            Scene scene = new Scene(fxmlLoader.load());
             Stage stage = (Stage) LogButton.getScene().getWindow();
             stage.setScene(scene);
-            stage.setTitle("Employee Page");
+            stage.setTitle("Home Page");
             stage.sizeToScene();
         } else {
             errorMsg.setText("Incorrect username and/or password");

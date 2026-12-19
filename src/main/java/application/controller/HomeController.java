@@ -26,13 +26,11 @@ public class HomeController {
     private static final double PAGE_X = 600;
     private static final double PAGE_Y = 10;
 
-    // ------------------------------------------------------------------ pages
+    // pages
 
-    @FXML
+        @FXML
     private void openEmployee(ActionEvent event) throws IOException {
-        // Employee Management needs a login first.
-        // The login page opens, and after a correct login it shows the Employee page.
-        openManagementPage("/resources/Login.fxml", "Employee Login", false);
+        openManagementPage("/resources/Employee.fxml", "Employee Page", true);
     }
 
     @FXML

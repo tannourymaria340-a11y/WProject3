@@ -10,11 +10,11 @@ import javafx.stage.Stage;
 public class Main extends Application {
     @Override
     public void start(Stage stage) throws IOException {
-        // The app starts on the Home page
-        FXMLLoader fxmlLoader = new FXMLLoader(getClass().getResource("/resources/Home.fxml"));
+        // The app starts on the Login page
+        FXMLLoader fxmlLoader = new FXMLLoader(getClass().getResource("/resources/Login.fxml"));
         Scene scene = new Scene(fxmlLoader.load());
         stage.setScene(scene);
-        stage.setTitle("Home Page");
+        stage.setTitle("Login Page");
         stage.setX(10);
         stage.setY(10);
         stage.setResizable(false);
