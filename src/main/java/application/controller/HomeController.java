@@ -17,8 +17,9 @@ public class HomeController {
     @FXML private Button ProductsButton;
     @FXML private Button ClientsButton;
     @FXML private Button OrdersButton;
+    @FXML private Button LogoutButton;
 
-    // The second window that shows the pages (login, employee, ...)
+    // The second window that shows the pages (employee, clients, ...)
     private Stage managementStage;
 
     private static final double PAGE_WIDTH  = 920;
@@ -26,33 +27,47 @@ public class HomeController {
     private static final double PAGE_X = 600;
     private static final double PAGE_Y = 10;
 
-    // pages
+    // ------------------------------------------------------------------ pages
 
-        @FXML
+    @FXML
     private void openEmployee(ActionEvent event) throws IOException {
-        openManagementPage("/resources/Employee.fxml", "Employee Page", true);
+        openManagementPage("/resources/Employee.fxml", "Employee Page");
     }
 
     @FXML
     private void openProducts(ActionEvent event) throws IOException {
-        openManagementPage("/resources/Products.fxml", "Products Page", true);
+        openManagementPage("/resources/Products.fxml", "Products Page");
     }
 
     @FXML
     private void openClients(ActionEvent event) throws IOException {
-        openManagementPage("/resources/Clients.fxml", "Clients Page", true);
+        openManagementPage("/resources/Clients.fxml", "Clients Page");
     }
 
     @FXML
     private void openOrders(ActionEvent event) throws IOException {
-        openManagementPage("/resources/Orders.fxml", "Orders Page", true);
+        openManagementPage("/resources/Orders.fxml", "Orders Page");
+    }
+
+    // ----------------------------------------------------------------- logout
+
+    // Log Out: closes the open page window and goes back to the Login page
+    @FXML
+    private void logout(ActionEvent event) throws IOException {
+        if (managementStage != null && managementStage.isShowing()) {
+            managementStage.close();
+        }
+        FXMLLoader loader = new FXMLLoader(getClass().getResource("/resources/Login.fxml"));
+        Scene scene = new Scene(loader.load());
+        Stage stage = (Stage) LogoutButton.getScene().getWindow();
+        stage.setScene(scene);
+        stage.setTitle("Login Page");
+        stage.sizeToScene();
     }
 
     // ---------------------------------------------------------------- helpers
 
-    // fixedSize = true  -> the page is shown at 920 x 672
-    // fixedSize = false -> the page keeps its own size (used for the small login page)
-    private void openManagementPage(String fxmlPath, String title, boolean fixedSize) throws IOException {
+    private void openManagementPage(String fxmlPath, String title) throws IOException {
         URL location = getClass().getResource(fxmlPath);
 
         // Page not built yet (for example Products or Orders): tell the user instead of crashing
@@ -66,15 +81,12 @@ public class HomeController {
         }
 
         FXMLLoader loader = new FXMLLoader(location);
-        Scene scene = fixedSize
-                ? new Scene(loader.load(), PAGE_WIDTH, PAGE_HEIGHT)
-                : new Scene(loader.load());
+        Scene scene = new Scene(loader.load(), PAGE_WIDTH, PAGE_HEIGHT);
 
         if (managementStage != null && managementStage.isShowing()) {
             // A page is already open: switch its content, no new window
             managementStage.setScene(scene);
             managementStage.setTitle(title);
-            managementStage.sizeToScene();
             managementStage.toFront();
         } else {
             // Nothing is open: create the window once

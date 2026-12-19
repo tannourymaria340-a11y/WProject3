@@ -46,7 +46,11 @@
                   <Font name="System Bold" size="20.0" />
                </font>
             </Button>
-           
+            <Button fx:id="LogoutButton" minHeight="-Infinity" minWidth="-Infinity" mnemonicParsing="false" onAction="#logout" prefHeight="33.0" prefWidth="120.0" text="Log Out">
+               <font>
+                  <Font name="System Bold" size="14.0" />
+               </font>
+            </Button>
          </children>
       </VBox>
    </children>
