@@ -1,0 +1,105 @@
+/* Styles for the Products page (Products.fxml) */
+
+.root {
+    -fx-font-size: 13px;
+}
+
+/* ---------- left form panel ---------- */
+
+.form-panel {
+    -fx-background-color: #f7f9fc;
+    -fx-border-color: transparent #d5dbe5 transparent transparent;
+}
+
+.page-title {
+    -fx-font-size: 30px;
+    -fx-font-weight: bold;
+    -fx-text-fill: #1f2d3d;
+}
+
+.page-subtitle {
+    -fx-text-fill: #6b7785;
+}
+
+.form-label {
+    -fx-font-weight: bold;
+    -fx-text-fill: #2f3b4a;
+}
+
+/* ---------- buttons ---------- */
+
+.button {
+    -fx-cursor: hand;
+}
+
+.button-primary {
+    -fx-background-color: #2563eb;
+    -fx-text-fill: white;
+    -fx-font-weight: bold;
+    -fx-background-radius: 4;
+}
+
+.button-primary:hover {
+    -fx-background-color: #1d4ed8;
+}
+
+.button-danger {
+    -fx-background-color: #dc2626;
+    -fx-text-fill: white;
+    -fx-font-weight: bold;
+    -fx-background-radius: 4;
+}
+
+.button-danger:hover {
+    -fx-background-color: #b91c1c;
+}
+
+/* ---------- filter bar and summary bar ---------- */
+
+.filter-bar {
+    -fx-background-color: white;
+    -fx-border-color: transparent transparent #d5dbe5 transparent;
+}
+
+.status-bar {
+    -fx-background-color: #f1f4f8;
+    -fx-border-color: #d5dbe5 transparent transparent transparent;
+}
+
+.status-bar .label {
+    -fx-text-fill: #3d4b5c;
+}
+
+.status-bar .legend-low {
+    -fx-text-fill: #c0392b;
+}
+
+.status-bar .legend-off {
+    -fx-text-fill: #98a2b3;
+}
+
+/* ---------- table ---------- */
+
+.number-column {
+    -fx-alignment: CENTER-RIGHT;
+}
+
+/* low stock: light red row, red text */
+.table-row-cell:low-stock {
+    -fx-background: #fdecea;
+}
+
+.table-row-cell:low-stock .table-cell {
+    -fx-text-fill: #c0392b;
+}
+
+/* not for sale: grey text */
+.table-row-cell:unavailable .table-cell {
+    -fx-text-fill: #98a2b3;
+}
+
+/* a selected row keeps the normal selection colors */
+.table-row-cell:low-stock:selected .table-cell,
+.table-row-cell:unavailable:selected .table-cell {
+    -fx-text-fill: white;
+}
